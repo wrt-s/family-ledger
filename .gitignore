@@ -1,0 +1,36 @@
+﻿# ============ 项目根目录 .gitignore ============
+# 含密钥/口令的环境变量文件，禁止入库
+.env
+.env.local
+.env.production
+.env.*.local
+
+# 数据库备份（含真实业务数据 / password_hash）
+db-backup/
+data/db-backup/
+
+# 本地头像文件
+data/avatars/
+
+# 构建产物
+target/
+dist/
+node_modules/
+ledger-uniapp/unpackage/
+ledger-uniapp/dist/
+
+# IDE / 本地工具
+.idea/
+.vscode/
+.workbuddy/
+
+# 本地备份残留
+*.bak
+*.bak-*
+*.bak.*
+
+# 本地离线打包（勿提交 SDK、证书与口令）
+android-sdk/
+ledger-uniapp/keystore.properties
+*.jks
+*.keystore

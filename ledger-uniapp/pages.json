@@ -1,0 +1,150 @@
+{
+  "pages": [
+    {
+      "path": "pages/login/login",
+      "style": {
+        "navigationStyle": "custom",
+        "backgroundColor": "#f7f1e8",
+        "navigationBarBackgroundColor": "#c2703f"
+      }
+    },
+    {
+      "path": "pages/family/family",
+      "style": {
+        "navigationBarTitleText": "加入家庭",
+        "navigationBarBackgroundColor": "#c2703f",
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/index/index",
+      "style": {
+        "enablePullDownRefresh": true,
+        "backgroundTextStyle": "light",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/add/add",
+      "style": {
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/bill/bill",
+      "style": {
+        "enablePullDownRefresh": true,
+        "backgroundTextStyle": "light",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/mine/mine",
+      "style": {
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/report/report",
+      "style": {
+        "navigationBarTitleText": "报表分析",
+        "navigationBarBackgroundColor": "#c2703f",
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/budget/budget",
+      "style": {
+        "navigationBarTitleText": "预算管理",
+        "navigationBarBackgroundColor": "#c2703f",
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/add/ai",
+      "style": {
+        "navigationBarTitleText": "说一句话记账",
+        "navigationBarBackgroundColor": "#c2703f",
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/aa/aa",
+      "style": {
+        "navigationBarTitleText": "AA 结算",
+        "navigationBarBackgroundColor": "#c2703f",
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/family/manage",
+      "style": {
+        "navigationBarTitleText": "家庭与成员管理",
+        "navigationBarBackgroundColor": "#c2703f",
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/report/reconcile",
+      "style": {
+        "navigationBarTitleText": "账户对账 / 导出",
+        "navigationBarBackgroundColor": "#c2703f",
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/recurring/recurring",
+      "style": {
+        "navigationBarTitleText": "周期记账",
+        "navigationBarBackgroundColor": "#c2703f",
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/notification/notification",
+      "style": {
+        "navigationBarTitleText": "消息通知",
+        "navigationBarBackgroundColor": "#c2703f",
+        "navigationBarTextStyle": "white"
+      }
+    }
+  ],
+  "globalStyle": {
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "家庭账本",
+    "navigationBarBackgroundColor": "#c2703f",
+    "backgroundColor": "#f7f1e8"
+  },
+  "tabBar": {
+    "color": "#b5a68f",
+    "selectedColor": "#c2703f",
+    "backgroundColor": "#fffdf9",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "概览",
+        "iconPath": "static/tabbar/tab_home_off.png",
+        "selectedIconPath": "static/tabbar/tab_home_on.png"
+      },
+      {
+        "pagePath": "pages/add/add",
+        "text": "记一笔",
+        "iconPath": "static/tabbar/tab_add_off.png",
+        "selectedIconPath": "static/tabbar/tab_add_on.png"
+      },
+      {
+        "pagePath": "pages/bill/bill",
+        "text": "明细",
+        "iconPath": "static/tabbar/tab_list_off.png",
+        "selectedIconPath": "static/tabbar/tab_list_on.png"
+      },
+      {
+        "pagePath": "pages/mine/mine",
+        "text": "我的",
+        "iconPath": "static/tabbar/tab_user_off.png",
+        "selectedIconPath": "static/tabbar/tab_user_on.png"
+      }
+    ]
+  }
+}

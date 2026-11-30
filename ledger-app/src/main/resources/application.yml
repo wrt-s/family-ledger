@@ -1,0 +1,68 @@
+spring:
+  application:
+    name: family-ledger
+  datasource:
+    url: jdbc:mysql://localhost:3306/family_ledger?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false
+    username: ${DB_USER:root}
+    password: ${DB_PASSWORD:123456}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: 6379
+      password: ${REDIS_PASSWORD:}
+
+server:
+  port: ${SERVER_PORT:8090}
+
+mybatis-plus:
+  mapper-locations: classpath*:/mapper/**/*.xml
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    map-underscore-to-camel-case: true
+  global-config:
+    db-config:
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+jwt:
+  # 生产请用 profile=prod，并通过 JWT_SECRET 注入；开发默认仅本地使用
+  secret: ${JWT_SECRET:family-ledger-dev-secret-key-change-me-in-production}
+  expire-hours: ${JWT_EXPIRE_HOURS:24}
+
+# 一句话记账：DeepSeek 兼容 OpenAI 接口。密钥只从环境变量读，不写入配置文件。
+deepseek:
+  api-key: ${DEEPSEEK_API_KEY:}
+  base-url: ${DEEPSEEK_BASE_URL:https://api.deepseek.com}
+  model: ${DEEPSEEK_MODEL:deepseek-flash}
+  timeout-seconds: ${DEEPSEEK_TIMEOUT:30}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+app:
+  cors:
+    # 开发默认 *；生产用 CORS_ORIGINS 指定域名
+    allowed-origins: ${CORS_ORIGINS:*}
+  budget:
+    # true=支出超预算时硬拦截并返回 5001；false=仅由前端根据进度提示
+    block-exceeded: ${BUDGET_BLOCK_EXCEEDED:true}
+  security:
+    # 生产自动强制加固；任意环境可设为 true 手动开启（强 JWT / 限定 CORS）
+    harden: ${APP_SECURITY_HARDEN:false}
+  avatar:
+    # 头像文件本地目录，相对进程工作目录；库中只存短路径
+    dir: ${APP_AVATAR_DIR:./data/avatars}
+  db-backup:
+    # 整库 mysqldump 定时备份；需本机有 mysqldump，密码经子进程 MYSQL_PWD 传递
+    enabled: ${DB_BACKUP_ENABLED:false}
+    cron: ${DB_BACKUP_CRON:0 0 3 * * ?}
+    dir: ${DB_BACKUP_DIR:./data/db-backup}
+    retention-days: ${DB_BACKUP_RETENTION_DAYS:7}
+    mysqldump-path: ${MYSQLDUMP_PATH:mysqldump}
+
+logging:
+  level:
+    com.family.ledger: info

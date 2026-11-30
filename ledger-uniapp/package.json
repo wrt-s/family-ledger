@@ -1,0 +1,20 @@
+{
+  "name": "family-ledger-uniapp",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev:h5": "node run-uni.js -p h5",
+    "build:h5": "node run-uni.js build -p h5",
+    "dev:mp-weixin": "node run-uni.js -p mp-weixin"
+  },
+  "dependencies": {
+    "@dcloudio/uni-app": "vue3",
+    "@dcloudio/uni-components": "vue3",
+    "@dcloudio/uni-h5": "vue3",
+    "vue": "^3.5.13"
+  },
+  "devDependencies": {
+    "@dcloudio/vite-plugin-uni": "vue3",
+    "vite": "5.2.8"
+  }
+}
